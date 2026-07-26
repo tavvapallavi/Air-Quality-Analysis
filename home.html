@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Air Quality System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    height:100vh;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    overflow:hidden;
+}
+
+.container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.content{
+    max-width:900px;
+}
+
+h1{
+    font-size:58px;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.highlight{
+    color:#00e5ff;
+}
+
+p{
+    font-size:22px;
+    line-height:1.7;
+    margin-bottom:40px;
+    color:#dbe9f4;
+}
+
+.btn{
+    display:inline-block;
+    margin:12px;
+    padding:16px 34px;
+    font-size:18px;
+    text-decoration:none;
+    color:white;
+    border-radius:10px;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.primary{
+    background:#00c6ff;
+}
+
+.primary:hover{
+    background:#0096c7;
+    transform:translateY(-3px);
+}
+
+.secondary{
+    background:#28a745;
+}
+
+.secondary:hover{
+    background:#1e7e34;
+    transform:translateY(-3px);
+}
+
+.third{
+    background:#ff9800;
+}
+
+.third:hover{
+    background:#e68900;
+    transform:translateY(-3px);
+}
+
+.cards{
+    margin-top:50px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:220px;
+    background:rgba(255,255,255,0.12);
+    padding:22px;
+    border-radius:14px;
+    backdrop-filter:blur(8px);
+    box-shadow:0 6px 14px rgba(0,0,0,0.2);
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:16px;
+    color:#e6eef5;
+    margin:0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="content">
+
+<h1>🌍 <span class="highlight"> Air Quality Analysis</span> Analytics</h1>
+
+<p>
+Analyze city pollution data, compare two cities, visualize AQI trends,
+and explore air quality insights using Machine Learning.
+</p>
+
+<a href="/analyze" class="btn primary">Analyze AQI</a>
+<a href="/dashboard" class="btn secondary">Dashboard</a>
+<a href="/dashboard" class="btn third">Compare Cities</a>
+
+<div class="cards">
+
+<div class="card">
+<h3>📊</h3>
+<p>Interactive Pollution Charts</p>
+</div>
+
+<div class="card">
+<h3>🏙️</h3>
+<p>Compare Indian Cities</p>
+</div>
+
+<div class="card">
+<h3>🤖</h3>
+<p>Smart AQI Insights</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

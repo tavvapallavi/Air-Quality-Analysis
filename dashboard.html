@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(to right,#eef2f7,#dbeafe);
+}
+
+.header{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:18px;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.container{
+    width:92%;
+    margin:auto;
+    margin-top:30px;
+    margin-bottom:40px;
+}
+
+.topcards{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:230px;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.12);
+    text-align:center;
+}
+
+.card h3{
+    margin:0;
+    color:#334155;
+    font-size:20px;
+}
+
+.card p{
+    font-size:28px;
+    font-weight:bold;
+    margin-top:12px;
+    color:#2563eb;
+}
+
+.box{
+    margin-top:30px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.12);
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    margin:10px;
+}
+
+.home-btn{ background:#16a34a; }
+.home-btn:hover{ background:#15803d; }
+
+.compare-btn{ background:#2563eb; }
+.compare-btn:hover{ background:#1d4ed8; }
+
+.chart-box{
+    margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+📊 India Air Quality Dashboard
+</div>
+
+<div class="container">
+
+<div class="topcards">
+
+<div class="card">
+<h3>Average AQI</h3>
+<p>{{ avg_aqi }}</p>
+</div>
+
+<div class="card">
+<h3>Highest Pollution</h3>
+<p>{{ max_city }}</p>
+</div>
+
+<div class="card">
+<h3>Lowest Pollution</h3>
+<p>{{ min_city }}</p>
+</div>
+
+<div class="card">
+<h3>Total Cities</h3>
+<p>{{ total_cities }}</p>
+</div>
+
+<div class="card">
+<h3>Total Records</h3>
+<p>{{ total_records }}</p>
+</div>
+
+<div class="card">
+<h3>Severe AQI Days</h3>
+<p>{{ severe_days }}</p>
+</div>
+
+</div>
+
+<div class="box">
+<h2>📌 Navigation</h2>
+
+<button class="home-btn" onclick="window.location.href='/'">🏠 Home</button>
+<button class="compare-btn" onclick="window.location.href='/compare'">⚖ Compare Cities</button>
+
+</div>
+
+<div class="box">
+<h2>📈 National AQI Summary</h2>
+
+<div class="chart-box">
+<canvas id="dashChart"></canvas>
+</div>
+
+</div>
+
+</div>
+
+<script>
+// ✅ SAFE FIX: convert Flask values properly
+const values = JSON.parse('{{ [avg_aqi, total_cities, severe_days] | tojson }}');
+
+new Chart(document.getElementById("dashChart"), {
+    type: 'bar',
+    data: {
+        labels: ['Average AQI', 'Cities', 'Severe Days'],
+        datasets: [{
+            label: 'Dashboard Metrics',
+            data: values,
+            backgroundColor: ['blue', 'green', 'red']
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: { beginAtZero: true }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

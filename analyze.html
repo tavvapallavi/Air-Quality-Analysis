@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Analyze AQI</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(to right,#dbeafe,#eff6ff);
+}
+
+.header{
+    background:#0f172a;
+    color:white;
+    padding:18px;
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.container{
+    width:85%;
+    margin:auto;
+    margin-top:30px;
+    margin-bottom:40px;
+}
+
+.box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+input,button{
+    padding:12px;
+    margin:10px;
+    width:240px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.back{
+    background:#16a34a;
+}
+
+.back:hover{
+    background:#15803d;
+}
+
+.result{
+    font-size:26px;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+.card{
+    background:#f8fafc;
+    width:180px;
+    padding:18px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.card h3{
+    margin:0;
+    color:#334155;
+}
+
+.card p{
+    font-size:26px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.tip{
+    margin-top:20px;
+    padding:15px;
+    background:#f1f5f9;
+    border-radius:10px;
+    font-size:18px;
+}
+
+.chart-box{
+    margin-top:30px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.green{color:green;}
+.orange{color:orange;}
+.red{color:red;}
+.black{color:black;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+🌍 Single City AQI Analysis
+</div>
+
+<div class="container">
+
+<div class="box">
+
+<form action="/predict" method="post">
+
+<input type="text" name="city" placeholder="Enter City" required>
+
+<input type="text" name="date" placeholder="DD-MM-YYYY" required>
+
+<br>
+
+<button type="submit">Analyze</button>
+
+<button type="button" class="back" onclick="window.location.href='/'">Back</button>
+
+</form>
+
+<div class="result {{ color|default('black') }}">
+{{ prediction_text }}
+</div>
+
+<h3 class="{{ color|default('black') }}">
+{{ category }}
+</h3>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>PM2.5</h3>
+<p>{{ pm25|default(0) }}</p>
+</div>
+
+<div class="card">
+<h3>PM10</h3>
+<p>{{ pm10|default(0) }}</p>
+</div>
+
+<div class="card">
+<h3>NO2</h3>
+<p>{{ no2|default(0) }}</p>
+</div>
+
+<div class="card">
+<h3>SO2</h3>
+<p>{{ so2|default(0) }}</p>
+</div>
+
+</div>
+
+<div class="tip">
+<b>Health Suggestion:</b>
+
+{% if category == "Good" %}
+Air quality is good. Enjoy outdoor activities.
+
+{% elif category == "Moderate" %}
+Sensitive people should limit outdoor activity.
+
+{% elif category == "Poor" %}
+Reduce prolonged outdoor exertion.
+
+{% elif category == "Very Poor" %}
+Wear mask and avoid outdoor exposure.
+
+{% elif category == "Severe" %}
+Stay indoors and use air purifier.
+
+{% else %}
+Enter city and date to view suggestion.
+{% endif %}
+
+</div>
+
+<div class="chart-box">
+<canvas id="chart"></canvas>
+</div>
+
+</div>
+
+<script>
+var values = JSON.parse('{{ [pm25|default(0), pm10|default(0), no2|default(0), so2|default(0)] | tojson }}');
+
+new Chart(document.getElementById("chart"), {
+type:'bar',
+data:{
+labels:['PM2.5','PM10','NO2','SO2'],
+datasets:[{
+label:'Pollution Levels',
+data:values,
+backgroundColor:['purple','green','blue','orange']
+}]
+},
+options:{
+responsive:true,
+scales:{
+y:{
+beginAtZero:true
+}
+}
+}
+});
+</script>
+
+</body>
+</html>
